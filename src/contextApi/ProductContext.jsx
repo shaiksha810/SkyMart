@@ -7,6 +7,9 @@ export const ProductContext = ({ children }) => {
   const [productsData, setProductsData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filterProducts, setFilterProducts] = useState("All")
+  const [featuredProducts, setFeaturedProducts] = useState("All")
+  const [searchProducts, setSearchProducts] = useState("")
 
   useEffect(() => {
     const getProducts = async () => {
@@ -28,7 +31,18 @@ export const ProductContext = ({ children }) => {
   }, []);
 
   return (
-    <ProductStore.Provider value={{ productsData, isLoading, error }}>
+    <ProductStore.Provider value={{ 
+      productsData, 
+      setProductsData, 
+      isLoading, 
+      error, 
+      filterProducts, 
+      setFilterProducts,
+      featuredProducts,
+      setFeaturedProducts,
+      searchProducts,
+      setSearchProducts
+      }}>
       {children}
     </ProductStore.Provider>
   );

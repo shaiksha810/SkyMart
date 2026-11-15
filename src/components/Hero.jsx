@@ -1,6 +1,13 @@
 import React from "react";
+import { useNavigate } from "react-router";
 
 const Hero = () => {
+  const navigate = useNavigate()
+
+  const handleShopNow = () =>{
+    navigate("/products")
+  }
+
   return (
     <div>
       <main className="min-h-screen bg-[#101010] p-4 text-white">
@@ -29,6 +36,7 @@ const Hero = () => {
             {/* Buttons */}
             <div className="mt-9 flex flex-wrap items-center gap-4.5">
               <button
+                onClick={handleShopNow}
                 type="button"
                 className="flex items-center gap-4 rounded-3xl bg-[#b7f000] px-9 py-4.75 text-[20px] font-semibold text-black transition-all duration-300 hover:bg-[#caff00] hover:shadow-[0_0_25px_rgba(183,240,0,0.2)]"
               >
@@ -37,6 +45,7 @@ const Hero = () => {
               </button>
 
               <button
+                onClick={handleShopNow}
                 type="button"
                 className="rounded-3xl border border-[#383838] px-9 py-4.5 text-[20px] font-medium text-[#c7c7c7] transition-all duration-300 hover:border-[#b7f000] hover:text-[#b7f000]"
               >

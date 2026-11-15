@@ -28,7 +28,10 @@ const Navbar = () => {
           <p>shaiksha</p>
         </div>
 
-        <p className="cursor-pointer h-9 w-9 border border-[#3f3d3d] rounded-xl flex items-center justify-center px-2 py-3"><ShoppingCart/></p>
+        <NavLink 
+        to={"/cart"}
+        className="cursor-pointer h-9 w-9 border border-[#3f3d3d] rounded-xl flex items-center justify-center   px-2 py-3"><ShoppingCart/>
+        </NavLink>
         <p className="cursor-pointer h-9 w-9 border border-[#3f3d3d] rounded-xl flex items-center justify-center px-2 py-3"><LogOut /></p>
 
       </div>

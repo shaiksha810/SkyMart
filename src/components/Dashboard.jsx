@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useContext } from "react";
 import {
   Package,
   TrendingUp,
@@ -13,8 +13,14 @@ import {
   Dumbbell,
   Watch,
 } from "lucide-react";
+import { CartStore } from "../contextApi/CartContext";
 
 const Dashboard = () => {
+
+  const {cartItems, cartDetails} = useContext(CartStore)  
+  
+  console.log(cartDetails);
+  
   return (
     <section className="border-b border-[#454545] bg-[#0d0d0d] px-6 py-6 sm:px-8 lg:px-12">
 
@@ -29,7 +35,7 @@ const Dashboard = () => {
 
           <div>
             <h3 className="text-[32px] font-bold leading-tight text-white">
-              0
+              {cartItems.length}
             </h3>
             <p className="mt-1 text-[20px] text-[#999999]">
               Cart Items
