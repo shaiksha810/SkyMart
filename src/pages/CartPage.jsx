@@ -4,7 +4,7 @@ import { CartStore } from "../contextApi/CartContext";
 import { ShoppingBag, Trash2, Plus, Minus, ArrowLeft } from "lucide-react";
 
 const CartPage = () => {
-  const { cartItems, setCartItems, setCartDetails } = useContext(CartStore);
+  const { cartItems, setCartItems } = useContext(CartStore);
   
 
   // Increase quantity
@@ -47,11 +47,6 @@ const CartPage = () => {
     (total, item) => total + item.price * item.quantity,
     0
   );
-
-
-  setCartDetails({...totalItems, ...subtotal})
-
-
   return (
     <div className="min-h-screen bg-[#0b0c09] px-4 py-10 text-white sm:px-8 lg:px-16">
 

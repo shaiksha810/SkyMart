@@ -1,42 +1,98 @@
-import { LogOut, ShoppingCart, Zap } from "lucide-react";
-import React from "react";
+import { LogOut, Menu, ShoppingCart, X, Zap } from "lucide-react";
+import { useState } from "react";
 import { NavLink } from "react-router";
 
 const Navbar = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const linkClass = ({ isActive }) =>
+    isActive ? "text-[#c8f400]" : "text-white hover:text-[#c8f400]";
+
   return (
-    <div className="w-318 h-12 flex justify-between items-center p-4 text-white ">
-
-      <div className="flex gap-2 items-center">
-        <p className="h-8 w-8 flex justify-center items-center rounded-xl bg-[#C8F400]">
+    <header className="relative z-20 flex w-full flex-wrap items-center justify-between gap-y-3 px-2 py-2 text-white sm:px-4">
+      <div className="flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#c8f400]">
           <Zap className="text-black" />
-        </p>
-        <p className="text-[20px] cursor-pointer">
-          Sky<span className="text-[#C8F400]">Mart</span>
-        </p>
+        </span>
+        <span className="text-xl">
+          Sky<span className="text-[#c8f400]">Mart</span>
+        </span>
       </div>
 
-      <div className="flex gap-6 text-[15px] cursor-pointer">
-        <NavLink to="/home">Home</NavLink>
-        <NavLink  to="/products">Shop</NavLink>
-        <NavLink  to="/about">About</NavLink>
-      </div>
-
-      <div className="flex gap-4 items-center">
-
-        <div className="flex items-center justify-center bg-[#191919] border border-[#3f3d3d] gap-2 px-3 py-2 rounded-xl">
-          <p className="h-5 w-5 border rounded"></p>
-          <p>shaiksha</p>
-        </div>
-
-        <NavLink 
-        to={"/cart"}
-        className="cursor-pointer h-9 w-9 border border-[#3f3d3d] rounded-xl flex items-center justify-center   px-2 py-3"><ShoppingCart/>
+      <nav className="hidden items-center gap-6 text-[15px] md:flex">
+        <NavLink className={linkClass} to="/home">
+          Home
         </NavLink>
-        <p className="cursor-pointer h-9 w-9 border border-[#3f3d3d] rounded-xl flex items-center justify-center px-2 py-3"><LogOut /></p>
+        <NavLink className={linkClass} to="/products">
+          Shop
+        </NavLink>
+        <NavLink className={linkClass} to="/about">
+          About
+        </NavLink>
+      </nav>
 
+      <div className="flex items-center gap-2 sm:gap-4">
+        <div className="hidden items-center justify-center gap-2 rounded-xl border border-[#3f3d3d] bg-[#191919] px-3 py-2 sm:flex">
+          <span className="h-5 w-5 rounded border" />
+          <span>shaiksha</span>
+        </div>
+        <NavLink
+          to="/cart"
+          aria-label="Shopping cart"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#3f3d3d] p-2"
+        >
+          <ShoppingCart />
+        </NavLink>
+        <NavLink
+          to="/register"
+          aria-label="Sign out"
+          className="hidden h-9 w-9 items-center justify-center rounded-xl border border-[#3f3d3d] p-2 sm:flex"
+        >
+          <LogOut />
+        </NavLink>
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#3f3d3d] md:hidden"
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
-
-    </div>
+      {menuOpen && (
+        <nav className="flex w-full flex-col gap-4 border-t border-[#292929] px-2 pb-2 pt-4 text-sm md:hidden">
+          <NavLink
+            className={linkClass}
+            to="/home"
+            onClick={() => setMenuOpen(false)}
+          >
+            Home
+          </NavLink>
+          <NavLink
+            className={linkClass}
+            to="/products"
+            onClick={() => setMenuOpen(false)}
+          >
+            Shop
+          </NavLink>
+          <NavLink
+            className={linkClass}
+            to="/about"
+            onClick={() => setMenuOpen(false)}
+          >
+            About
+          </NavLink>
+          <NavLink
+            className={`flex items-center gap-2 ${linkClass({ isActive: false })}`}
+            to="/register"
+            onClick={() => setMenuOpen(false)}
+          >
+            <LogOut size={16} />
+            Sign out
+          </NavLink>
+        </nav>
+      )}
+    </header>
   );
 };
 

@@ -3,11 +3,9 @@ import AppRouter from "./routes/AppRouter";
 
 const App = () => {
   return (
-    <div className="flex flex-col h-screen w-screen p-2 bg-black">
-
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-black p-2">
       <Navbar />
       <AppRouter />
-      
     </div>
   );
 };

@@ -2,32 +2,34 @@ import React, { useContext } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { ProductStore } from "../contextApi/ProductContext";
 
-function FilterProduct() {
+function FilterProduct({ resultCount, isLoading }) {
   const { setFilterProducts, setFeaturedProducts } = useContext(ProductStore);
 
   const {setSearchProducts} = useContext(ProductStore)
 
   return (
-    <section className="w-full bg-[#0b0b0b] px-5 sm:px-7 py-10">
+    <section className="w-full min-w-0 bg-[#0b0b0b] px-4 py-8 sm:px-7 sm:py-10">
       {/* Heading */}
-      <div className="mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold text-[#f5f5f5]">
+      <div className="mb-8 sm:mb-12">
+        <h1 className="text-4xl font-bold text-[#f5f5f5] sm:text-5xl">
           All Products
         </h1>
 
-        <p className="mt-3 text-lg text-[#666666]">50 products found</p>
+        <p className="mt-3 text-lg text-[#666666]">
+          {isLoading ? "Loading products..." : `${resultCount} products found`}
+        </p>
       </div>
 
       {/* Search & Filters */}
-      <div className="flex flex-col lg:flex-row items-center gap-4 rounded-3xl border border-[#d4d4d4] p-5">
+      <div className="flex min-w-0 flex-col items-center gap-4 rounded-3xl border border-[#d4d4d4] p-4 sm:p-5 lg:flex-row">
         {/* Search Input */}
-        <div className="flex w-full flex-1 items-center gap-4 rounded-[22px] border border-[#353535] bg-[#1c1c1c] px-5 py-4">
+        <div className="flex w-full min-w-0 flex-1 items-center gap-4 rounded-[22px] border border-[#353535] bg-[#1c1c1c] px-4 py-4 sm:px-5">
           <Search size={22} className="shrink-0 text-[#666666]" />
 
           <input
             type="text"
             placeholder="Search products..."
-            className="w-full bg-transparent text-base text-white outline-none placeholder:text-[#666666]"
+            className="w-full min-w-0 bg-transparent text-base text-white outline-none placeholder:text-[#666666]"
             onChange={(e) => setSearchProducts(e.target.value)}
           />
         </div>

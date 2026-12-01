@@ -1,56 +1,65 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { ProductStore } from "../contextApi/ProductContext";
 import ProductCard from "../components/ProductCard";
 import FilterProduct from "../components/FilterProduct";
 import ShopFooter from "../components/ShopFooter";
 
 const Shop = () => {
-  const { productsData, filterProducts, featuredProducts } = useContext(ProductStore)
-  // console.log(productsData);
-  
+  const {
+    productsData,
+    filterProducts,
+    featuredProducts,
+    searchProducts,
+    isLoading,
+    error,
+  } = useContext(ProductStore);
 
-  const {searchProducts} = useContext(ProductStore)
-
-  const items = productsData.filter((item) => {
-    return (filterProducts === "All" ? productsData : item.category === filterProducts)
-  })
-
-  .sort((a,b) => {
-    if(featuredProducts === "lowtohigh"){
-      return a.price-b.price
-    } 
-  })
-  .sort((a,b) => {
-    if(featuredProducts === "hightolow"){
-      return b.price-a.price
-    }
-  })
-  .sort((a,b) => {
-    if(featuredProducts === "toprated"){
-      return b.rating.rate-a.rating.rate 
-    }
-  })
-  .sort((a,b) => {
-    if(featuredProducts === "lowrated"){
-      return a.rating.rate - b.rating.rate 
-    }
-  })
-  .filter((f) => {return f.title.toLowerCase().includes(searchProducts.trim().toLowerCase())})
-
-
+  const items = [...productsData]
+    .filter(
+      (item) => filterProducts === "All" || item.category === filterProducts,
+    )
+    .filter((item) =>
+      item.title.toLowerCase().includes(searchProducts.trim().toLowerCase()),
+    )
+    .sort((first, second) => {
+      switch (featuredProducts) {
+        case "lowtohigh":
+          return first.price - second.price;
+        case "hightolow":
+          return second.price - first.price;
+        case "toprated":
+          return (second.rating?.rate ?? 0) - (first.rating?.rate ?? 0);
+        case "lowrated":
+          return (first.rating?.rate ?? 0) - (second.rating?.rate ?? 0);
+        default:
+          return 0;
+      }
+    });
 
   return (
-    <div>
-      <FilterProduct />
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-start">
-        {items.map((elem) => (
-          // elem.category ? <ProductCard /> : <ProductCard key={elem.id} product={elem} />
-          <ProductCard key={elem.id} product={elem} />
-        ))}
-
-        <ShopFooter />
-      </div>
-    </div>
+    <main className="w-full min-w-0">
+      <FilterProduct resultCount={items.length} isLoading={isLoading} />
+      <section className="min-w-0 px-4 pb-8 sm:px-7">
+        {isLoading ? (
+          <p className="py-12 text-center text-[#999]">Loading products...</p>
+        ) : error ? (
+          <p role="alert" className="py-12 text-center text-red-400">
+            Unable to load products: {error}
+          </p>
+        ) : items.length > 0 ? (
+          <div className="grid min-w-0 grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            {items.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p className="py-12 text-center text-[#999]">
+            No products match your search.
+          </p>
+        )}
+      </section>
+      <ShopFooter />
+    </main>
   );
 };
 

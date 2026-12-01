@@ -1,33 +1,30 @@
 import { ShoppingCart, Star } from "lucide-react";
 import { useContext } from "react";
 import { CartStore } from "../contextApi/CartContext";
-import axios from "axios";
 
 function ProductCard({ product }) {
   const rating = product.rating?.rate ?? 0;
+  const { setCartItems } = useContext(CartStore);
 
- const {cartItems, setCartItems} = useContext(CartStore)
- console.log(cartItems.length);
-  
+  const handleCart = () => {
+    setCartItems((currentItems) => {
+      const existingItem = currentItems.find((item) => item.id === product.id);
 
-  const handleCart = async(id) => {
-    
-    const singleProduct = await axios.get(`https://fakestoreapi.com/products/${id}`)
-    const cartItm = cartItems.find((cartItem) => cartItem.id === id)
+      if (existingItem) {
+        return currentItems.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
 
-    if(cartItm){
-      setCartItems([cartItems.map((itm) => itm.id === id ? {...itm, quantity:itm.quantity+1} : itm) ])
-    }else{
-
-      setCartItems([...cartItems, { ...singleProduct.data, quantity: 1 }])
-    }
-
-    
-  }
+      return [...currentItems, { ...product, quantity: 1 }];
+    });
+  };
 
   return (
     <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#12130f] transition duration-300 hover:-translate-y-1 hover:border-[#c4ff00]/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
-      <div className="relative m-3 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-[#f7f8f4] p-6">
+      <div className="relative m-3 flex h-44 items-center justify-center overflow-hidden rounded-2xl bg-[#f7f8f4] p-5 sm:h-56 sm:p-6">
         <span className="absolute left-3 top-3 max-w-[75%] truncate rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium capitalize text-black/65">
           {product.category}
         </span>
@@ -63,14 +60,14 @@ function ProductCard({ product }) {
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <p className="text-lg font-semibold tracking-tight text-[#c4ff00]">
+          <p className="text-base font-semibold tracking-tight text-[#c4ff00] sm:text-lg">
             ${Number(product.price).toFixed(2)}
           </p>
           <button
-            onClick={() => handleCart(product.id)}
+            onClick={handleCart}
             type="button"
             aria-label={`Add ${product.title} to cart`}
-            className="flex items-center gap-2 rounded-full bg-[#c4ff00] px-4 py-2 text-xs font-semibold text-black transition hover:bg-[#d5ff3b] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#c4ff00]"
+            className="flex shrink-0 items-center gap-2 rounded-full bg-[#c4ff00] px-3 py-2 text-xs font-semibold text-black transition hover:bg-[#d5ff3b] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#c4ff00] sm:px-4"
           >
             <ShoppingCart 
              size={15} 

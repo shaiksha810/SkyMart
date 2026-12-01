@@ -123,14 +123,18 @@ const Register = ( {setToggle} ) => {
           </div>
 
           {/* Footer */}
-          <p className="mt-8 text-center text-[15px] font-medium text-[#686868]">
-            Already have an account?
-            <span 
-            onClick={() => setToggle(false) }
-            className="cursor-pointer font-bold text-[#c8ff00] hover:text-[#d5ff33] px-2">
-              Sign in
-            </span>
-          </p>
+          {setToggle && (
+            <p className="mt-8 text-center text-[15px] font-medium text-[#686868]">
+              Already have an account?
+              <button
+                type="button"
+                onClick={() => setToggle(false)}
+                className="cursor-pointer px-2 font-bold text-[#c8ff00] hover:text-[#d5ff33]"
+              >
+                Sign in
+              </button>
+            </p>
+          )}
         </div>
       </div>
     </div>
